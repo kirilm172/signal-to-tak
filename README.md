@@ -2,6 +2,10 @@
 
 This project allows broadcasting coordinates from Signal messages to the TAK (Cursor on Target events) network.
 
+## Architecture
+
+The bot and PyTAK are implemented in a single file as one service, as this is a simple bot designed for low load. However, in a production environment, a better solution would be to create two microservices with a queue (e.g., Redis) for queuing CoT events.
+
 ## Prerequisites
 
 - [Docker](https://docs.docker.com/engine/install/)
@@ -90,7 +94,3 @@ The bot generates Cursor on Target (CoT) events using the `SimpleCOTEvent` class
 - **UID (`uid`)**: Unique identifier taken from the message (e.g., "Alpha Team").
 - **Coordinates (`lat`, `lon`)**: Latitude and longitude parsed from the message.
 - **Stale (`stale`)**: `60` seconds (the event is valid for 1 minute).
-
-## Architecture Note
-
-The bot and PyTAK are implemented in a single file as one service, as this is a simple bot designed for low load. However, in a production environment, a better solution would be to create two microservices with a queue (e.g., Redis) for queuing CoT events.
