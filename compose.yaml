@@ -1,0 +1,28 @@
+services:
+  signal-bot:
+    build: ./signal_bot/
+    network_mode: host # Use host networking for cot events broadcasting
+    environment:
+      - SIGNAL_SERVICE=localhost:5555
+    env_file:
+      - .env
+    depends_on:
+      - signal-cli
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./signal_bot/
+          target: /app
+          ignore:
+            - .venv/
+        - action: rebuild
+          path: ./signal_bot/uv.lock
+
+  signal-cli:
+    image: bbernhard/signal-cli-rest-api:latest
+    ports:
+      - "127.0.0.1:5555:8080"
+    volumes:
+      - ./signal-cli-config:/home/.local/share/signal-cli
+    environment:
+      - MODE=json-rpc
